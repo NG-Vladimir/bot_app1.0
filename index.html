@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Mini App</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        button {
+            background: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+        }
+        
+        .user-info {
+            background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .feature {
+            background: var(--tg-theme-section-bg-color, #f8f9fa);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid var(--tg-theme-button-color, #2481cc);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Мой первый Mini App!</h1>
+        <p>Это работает на <strong>GitHub Pages</strong>! 🚀</p>
+        
+        <div class="user-info">
+            <h3>📱 Информация о тебе в Telegram:</h3>
+            <p><strong>ID:</strong> <span id="user-id">загрузка...</span></p>
+            <p><strong>Имя:</strong> <span id="user-name">загрузка...</span></p>
+            <p><strong>Язык:</strong> <span id="user-language">загрузка...</span></p>
+        </div>
+
+        <div class="feature">
+            <h3>✨ Функции Mini App:</h3>
+            <button onclick="showAlert()">Показать alert</button>
+            <button onclick="toggleMainButton()">Переключить кнопку</button>
+            <button onclick="changeBackground()">Сменить фон</button>
+            <button onclick="vibrate()">Вибрация (если есть)</button>
+        </div>
+        
+        <div class="feature">
+            <h3>🎨 Тема Telegram:</h3>
+            <p>Фон: <span id="theme-bg">...</span></p>
+            <p>Текст: <span id="theme-text">...</span></p>
+            <button onclick="showThemeParams()">Показать все параметры темы</button>
+        </div>
+        
+        <div id="result" style="margin-top: 20px; padding: 15px; border-radius: 10px; min-height: 20px;"></div>
+        
+        <div style="margin-top: 30px; font-size: 14px; color: #666;">
+            <p>Хостинг: GitHub Pages | Время загрузки: <span id="load-time">0</span>ms</p>
+        </div>
+    </div>
+
+    <script>
+        const startTime = performance.now();
+        
+        // Инициализация Telegram Web App
+        let tg = window.Telegram.WebApp;
+        
+        // Говорим Telegram что приложение готово к показу
+        tg.expand();
+        tg.ready();
+        
+        // Показываем информацию о пользователе
+        function updateUserInfo() {
+            const user = tg.initDataUnsafe.user;
+            if (user) {
+                document.getElementById('user-id').textContent = user.id;
+                document.getElementById('user-name').textContent = `${user.first_name} ${user.last_name || ''}`;
+                document.getElementById('user-language').textContent = tg.initDataUnsafe.user_language_code || 'ru';
+            } else {
+                document.getElementById('user-id').textContent = 'Не доступно (открыто в браузере)';
+                document.getElementById('user-name').textContent = 'Не доступно';
+                document.getElementById('user-language').textContent = 'Не доступно';
+            }
+        }
+        
+        // Обновляем информацию о теме
+        function updateThemeInfo() {
+            document.getElementById('theme-bg').textContent = tg.themeParams.bg_color || 'по умолчанию';
+            document.getElementById('theme-text').textContent = tg.themeParams.text_color || 'по умолчанию';
+            document.getElementById('theme-bg').style.color = tg.themeParams.text_color;
+            document.getElementById('theme-text').style.color = tg.themeParams.text_color;
+        }
+        
+        // Настраиваем главную кнопку
+        tg.MainButton.setText("📨 Отправить данные");
+        tg.MainButton.onClick(function() {
+            const data = {
+                action: "submit",
+                message: "Данные из GitHub Pages Mini App!",
+                timestamp: new Date().toISOString(),
+                user: tg.initDataUnsafe.user
+            };
+            
+            tg.sendData(JSON.stringify(data));
+            tg.showPopup({
+                title: "✅ Успешно!",
+                message: "Данные отправлены в бота!",
+                buttons: [{ type: "ok" }]
+            });
+        });
+        
+        // Функции для кнопок
+        function showAlert() {
+            tg.showAlert("Привет из GitHub Pages! 🚀\nТвой Mini App работает!");
+        }
+        
+        function toggleMainButton() {
+            if (tg.MainButton.isVisible) {
+                tg.MainButton.hide();
+                showResult("🔴 Главная кнопка скрыта");
+            } else {
+                tg.MainButton.show();
+                showResult("🟢 Главная кнопка показана");
+            }
+        }
+        
+        function changeBackground() {
+            const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#ff9ff3', '#54a0ff'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.backgroundColor = randomColor;
+            showResult(`🎨 Фон изменен на: ${randomColor}`);
+        }
+        
+        function vibrate() {
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('light');
+                showResult("📳 Вибрация активирована!");
+            } else {
+                showResult("❌ Вибрация не поддерживается");
+            }
+        }
+        
+        function showThemeParams() {
+            showResult(`🎨 Параметры темы: ${JSON.stringify(tg.themeParams, null, 2)}`);
+        }
+        
+        function showResult(message) {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent = message;
+            resultEl.style.background = tg.themeParams.secondary_bg_color || '#e8f4fd';
+            resultEl.style.color = tg.themeParams.text_color || '#000000';
+        }
+        
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserInfo();
+            updateThemeInfo();
+            
+            // Измеряем время загрузки
+            const loadTime = performance.now() - startTime;
+            document.getElementById('load-time').textContent = Math.round(loadTime);
+            
+            showResult("✅ Mini App загружен и готов к работе!");
+        });
+        
+        // Обработчик изменений темы
+        tg.onEvent('themeChanged', updateThemeInfo);
+    </script>
+</body>
+</html>
