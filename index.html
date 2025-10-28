@@ -1,199 +1,393 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>My First Mini App</title>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INLIFE Youth</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body {
+        :root {
+            --ios-bg: #f2f2f7;
+            --ios-card: #ffffff;
+            --ios-text: #000000;
+            --ios-text-secondary: #8e8e93;
+            --ios-accent: #007aff;
+            --ios-accent-light: #409cff;
+            --ios-border: #c6c6c8;
+            --ios-success: #34c759;
+            --ios-grouped-bg: #f2f2f7;
+        }
+
+        * {
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--tg-theme-bg-color, #ffffff);
-            color: var(--tg-theme-text-color, #000000);
-            text-align: center;
-            transition: background-color 0.3s ease;
         }
-        
+
+        body {
+            background: var(--ios-bg);
+            color: var(--ios-text);
+            line-height: 1.4;
+        }
+
         .container {
-            max-width: 600px;
+            max-width: 400px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 16px;
         }
-        
-        button {
-            background: var(--tg-theme-button-color, #2481cc);
-            color: var(--tg-theme-button-text-color, #ffffff);
-            border: none;
-            padding: 12px 24px;
-            border-radius: 10px;
+
+        /* iOS Navigation */
+        .nav-header {
+            background: var(--ios-card);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 0.5px solid var(--ios-border);
+            padding: 12px 16px;
+        }
+
+        .nav-title {
+            font-size: 17px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Tab Bar */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--ios-card);
+            border-top: 0.5px solid var(--ios-border);
+            display: flex;
+            padding: 8px 0;
+            backdrop-filter: blur(20px);
+        }
+
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            font-size: 10px;
+            color: var(--ios-text-secondary);
+            transition: color 0.2s;
+        }
+
+        .tab-item.active {
+            color: var(--ios-accent);
+        }
+
+        .tab-icon {
+            font-size: 22px;
+            margin-bottom: 2px;
+        }
+
+        /* Content Area */
+        .content {
+            margin-bottom: 70px;
+        }
+
+        /* iOS Cards */
+        .card {
+            background: var(--ios-card);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--ios-text);
+        }
+
+        .event-item {
+            padding: 12px 0;
+            border-bottom: 0.5px solid var(--ios-border);
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-date {
+            font-size: 13px;
+            color: var(--ios-accent);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .event-title {
             font-size: 16px;
-            margin: 10px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .event-location {
+            font-size: 14px;
+            color: var(--ios-text-secondary);
+        }
+
+        /* Prayer Cards */
+        .prayer-item {
+            background: var(--ios-grouped-bg);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .prayer-text {
+            font-size: 15px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .prayer-meta {
+            font-size: 13px;
+            color: var(--ios-text-secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Buttons */
+        .ios-button {
+            background: var(--ios-accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: background-color 0.2s;
         }
-        
-        button:hover {
-            transform: scale(1.05);
+
+        .ios-button:active {
+            background: var(--ios-accent-light);
         }
-        
-        .user-info {
-            background: var(--tg-theme-secondary-bg-color, #f0f0f0);
-            padding: 15px;
-            border-radius: 10px;
-            margin: 20px 0;
+
+        .ios-button-secondary {
+            background: transparent;
+            color: var(--ios-accent);
+            border: 1px solid var(--ios-accent);
         }
-        
-        .feature {
-            background: var(--tg-theme-section-bg-color, #f8f9fa);
-            padding: 15px;
-            border-radius: 10px;
-            margin: 10px 0;
-            border-left: 4px solid var(--tg-theme-button-color, #2481cc);
+
+        /* Daily Word */
+        .daily-word {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .verse {
+            font-size: 16px;
+            font-style: italic;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .verse-ref {
+            font-size: 14px;
+            opacity: 0.9;
+            text-align: right;
+        }
+
+        /* Tabs */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🎉 Мой первый Mini App!</h1>
-        <p>Это работает на <strong>GitHub Pages</strong>! 🚀</p>
-        
-        <div class="user-info">
-            <h3>📱 Информация о тебе в Telegram:</h3>
-            <p><strong>ID:</strong> <span id="user-id">загрузка...</span></p>
-            <p><strong>Имя:</strong> <span id="user-name">загрузка...</span></p>
-            <p><strong>Язык:</strong> <span id="user-language">загрузка...</span></p>
-        </div>
+    <div class="nav-header">
+        <div class="nav-title">INLIFE Youth</div>
+    </div>
 
-        <div class="feature">
-            <h3>✨ Функции Mini App:</h3>
-            <button onclick="showAlert()">Показать alert</button>
-            <button onclick="toggleMainButton()">Переключить кнопку</button>
-            <button onclick="changeBackground()">Сменить фон</button>
-            <button onclick="vibrate()">Вибрация (если есть)</button>
+    <div class="container">
+        <div class="content">
+            <!-- Home Tab -->
+            <div id="home-tab" class="tab-content active">
+                <div class="daily-word">
+                    <div class="verse">"Не заботьтесь ни о чем, но всегда в молитве и прошении с благодарением открывайте свои желания пред Богом"</div>
+                    <div class="verse-ref">Филиппийцам 4:6</div>
+                </div>
+
+                <h2 class="section-title">Ближайшие события</h2>
+                <div class="card">
+                    <div class="event-item">
+                        <div class="event-date">Пятница, 20:00</div>
+                        <div class="event-title">Молодёжная встреча</div>
+                        <div class="event-location">Основной зал</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date">Воскресенье, 10:00</div>
+                        <div class="event-title">Утреннее служение</div>
+                        <div class="event-location">Главный зал</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date">Среда, 19:00</div>
+                        <div class="event-title">Молитвенное собрание</div>
+                        <div class="event-location">Малая комната</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Активность</h2>
+                <div class="card">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 24px; font-weight: 700; color: var(--ios-accent); margin-bottom: 8px;">245</div>
+                        <div style="font-size: 14px; color: var(--ios-text-secondary);">баллов верности</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Tab -->
+            <div id="events-tab" class="tab-content">
+                <h2 class="section-title">Календарь событий</h2>
+                <div class="card">
+                    <div class="event-item">
+                        <div class="event-date">Сегодня · 20:00</div>
+                        <div class="event-title">Молодёжка: Тема "Вера в действии"</div>
+                        <div class="event-location">Не забудь взять друга!</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date">Завтра · 19:00</div>
+                        <div class="event-title">Домашняя группа у Марка</div>
+                        <div class="event-location">ул. Центральная, 15</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date">Суббота · 11:00</div>
+                        <div class="event-title">Волонтёрство: Помощь детскому центру</div>
+                        <div class="event-location">Сбор у входа</div>
+                    </div>
+                </div>
+                <button class="ios-button" style="margin-top: 16px;">Добавить в календарь</button>
+            </div>
+
+            <!-- Prayers Tab -->
+            <div id="prayers-tab" class="tab-content">
+                <h2 class="section-title">Молитвенные нужды</h2>
+                <div class="prayer-item">
+                    <div class="prayer-text">Прошу молитв за мою семью, переживаем сложный период в отношениях</div>
+                    <div class="prayer-meta">
+                        <span>Анонимно</span>
+                        <span>2 часа назад</span>
+                    </div>
+                </div>
+                <div class="prayer-item">
+                    <div class="prayer-text">Молитесь за моего друга, чтобы он нашёл путь к Богу</div>
+                    <div class="prayer-meta">
+                        <span>Мария</span>
+                        <span>вчера</span>
+                    </div>
+                </div>
+                <button class="ios-button" style="margin-top: 16px;">Помолиться за кого-то</button>
+                <button class="ios-button ios-button-secondary" style="margin-top: 8px;">Попросить молитву</button>
+            </div>
+
+            <!-- Contacts Tab -->
+            <div id="contacts-tab" class="tab-content">
+                <h2 class="section-title">Лидеры и группы</h2>
+                <div class="card">
+                    <div style="padding: 16px 0; border-bottom: 0.5px solid var(--ios-border);">
+                        <div style="font-weight: 600; margin-bottom: 4px;">Пастор Алексей</div>
+                        <div style="font-size: 14px; color: var(--ios-text-secondary);">+7 900 123-45-67</div>
+                    </div>
+                    <div style="padding: 16px 0; border-bottom: 0.5px solid var(--ios-border);">
+                        <div style="font-weight: 600; margin-bottom: 4px;">Лидер молодёжки: Анна</div>
+                        <div style="font-size: 14px; color: var(--ios-text-secondary);">+7 900 234-56-78</div>
+                    </div>
+                    <div style="padding: 16px 0;">
+                        <div style="font-weight: 600; margin-bottom: 4px;">Молитвенная поддержка</div>
+                        <div style="font-size: 14px; color: var(--ios-text-secondary);">prayer@inlife.ru</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Tab -->
+            <div id="media-tab" class="tab-content">
+                <h2 class="section-title">INLIFE Media</h2>
+                <div class="card">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">📱</div>
+                        <div style="font-weight: 600; margin-bottom: 8px;">Присоединяйтесь к нам</div>
+                        <div style="color: var(--ios-text-secondary); margin-bottom: 20px;">Следите за новостями в соцсетях</div>
+                        <button class="ios-button" style="margin-bottom: 8px;">Instagram</button>
+                        <button class="ios-button" style="margin-bottom: 8px;">YouTube</button>
+                        <button class="ios-button">Telegram-канал</button>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <div class="feature">
-            <h3>🎨 Тема Telegram:</h3>
-            <p>Фон: <span id="theme-bg">...</span></p>
-            <p>Текст: <span id="theme-text">...</span></p>
-            <button onclick="showThemeParams()">Показать все параметры темы</button>
+    </div>
+
+    <!-- iOS Tab Bar -->
+    <div class="tab-bar">
+        <div class="tab-item active" onclick="switchTab('home')">
+            <div class="tab-icon">●</div>
+            <div>Главная</div>
         </div>
-        
-        <div id="result" style="margin-top: 20px; padding: 15px; border-radius: 10px; min-height: 20px;"></div>
-        
-        <div style="margin-top: 30px; font-size: 14px; color: #666;">
-            <p>Хостинг: GitHub Pages | Время загрузки: <span id="load-time">0</span>ms</p>
+        <div class="tab-item" onclick="switchTab('events')">
+            <div class="tab-icon">◑</div>
+            <div>События</div>
+        </div>
+        <div class="tab-item" onclick="switchTab('prayers')">
+            <div class="tab-icon">✛</div>
+            <div>Молитвы</div>
+        </div>
+        <div class="tab-item" onclick="switchTab('contacts')">
+            <div class="tab-icon">👥</div>
+            <div>Контакты</div>
+        </div>
+        <div class="tab-item" onclick="switchTab('media')">
+            <div class="tab-icon">♫</div>
+            <div>Медиа</div>
         </div>
     </div>
 
     <script>
-        const startTime = performance.now();
-        
         // Инициализация Telegram Web App
         let tg = window.Telegram.WebApp;
-        
-        // Говорим Telegram что приложение готово к показу
         tg.expand();
         tg.ready();
-        
-        // Показываем информацию о пользователе
-        function updateUserInfo() {
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab items
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Activate selected tab item
+            event.currentTarget.classList.add('active');
+        }
+
+        // Mock data for user info
+        document.addEventListener('DOMContentLoaded', function() {
             const user = tg.initDataUnsafe.user;
             if (user) {
-                document.getElementById('user-id').textContent = user.id;
-                document.getElementById('user-name').textContent = `${user.first_name} ${user.last_name || ''}`;
-                document.getElementById('user-language').textContent = tg.initDataUnsafe.user_language_code || 'ru';
-            } else {
-                document.getElementById('user-id').textContent = 'Не доступно (открыто в браузере)';
-                document.getElementById('user-name').textContent = 'Не доступно';
-                document.getElementById('user-language').textContent = 'Не доступно';
+                console.log('User:', user.first_name, user.last_name);
             }
-        }
-        
-        // Обновляем информацию о теме
-        function updateThemeInfo() {
-            document.getElementById('theme-bg').textContent = tg.themeParams.bg_color || 'по умолчанию';
-            document.getElementById('theme-text').textContent = tg.themeParams.text_color || 'по умолчанию';
-            document.getElementById('theme-bg').style.color = tg.themeParams.text_color;
-            document.getElementById('theme-text').style.color = tg.themeParams.text_color;
-        }
-        
-        // Настраиваем главную кнопку
-        tg.MainButton.setText("📨 Отправить данные");
-        tg.MainButton.onClick(function() {
-            const data = {
-                action: "submit",
-                message: "Данные из GitHub Pages Mini App!",
-                timestamp: new Date().toISOString(),
-                user: tg.initDataUnsafe.user
-            };
-            
-            tg.sendData(JSON.stringify(data));
-            tg.showPopup({
-                title: "✅ Успешно!",
-                message: "Данные отправлены в бота!",
-                buttons: [{ type: "ok" }]
-            });
         });
-        
-        // Функции для кнопок
-        function showAlert() {
-            tg.showAlert("Привет из GitHub Pages! 🚀\nТвой Mini App работает!");
-        }
-        
-        function toggleMainButton() {
-            if (tg.MainButton.isVisible) {
-                tg.MainButton.hide();
-                showResult("🔴 Главная кнопка скрыта");
-            } else {
-                tg.MainButton.show();
-                showResult("🟢 Главная кнопка показана");
-            }
-        }
-        
-        function changeBackground() {
-            const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#ff9ff3', '#54a0ff'];
-            const randomColor = colors[Math.floor(Math.random() * colors.length)];
-            document.body.style.backgroundColor = randomColor;
-            showResult(`🎨 Фон изменен на: ${randomColor}`);
-        }
-        
-        function vibrate() {
-            if (tg.HapticFeedback) {
-                tg.HapticFeedback.impactOccurred('light');
-                showResult("📳 Вибрация активирована!");
-            } else {
-                showResult("❌ Вибрация не поддерживается");
-            }
-        }
-        
-        function showThemeParams() {
-            showResult(`🎨 Параметры темы: ${JSON.stringify(tg.themeParams, null, 2)}`);
-        }
-        
-        function showResult(message) {
-            const resultEl = document.getElementById('result');
-            resultEl.textContent = message;
-            resultEl.style.background = tg.themeParams.secondary_bg_color || '#e8f4fd';
-            resultEl.style.color = tg.themeParams.text_color || '#000000';
-        }
-        
-        // Инициализация при загрузке
-        document.addEventListener('DOMContentLoaded', function() {
-            updateUserInfo();
-            updateThemeInfo();
-            
-            // Измеряем время загрузки
-            const loadTime = performance.now() - startTime;
-            document.getElementById('load-time').textContent = Math.round(loadTime);
-            
-            showResult("✅ Mini App загружен и готов к работе!");
-        });
-        
-        // Обработчик изменений темы
-        tg.onEvent('themeChanged', updateThemeInfo);
     </script>
 </body>
 </html>
