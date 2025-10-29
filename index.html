@@ -3,221 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INLIFE Youth</title>
+    <title>INLIFE Church</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        :root {
-            --ios-bg: #f2f2f7;
-            --ios-card: #ffffff;
-            --ios-text: #000000;
-            --ios-text-secondary: #8e8e93;
-            --ios-accent: #007aff;
-            --ios-accent-light: #409cff;
-            --ios-border: #c6c6c8;
-            --ios-success: #34c759;
-            --ios-grouped-bg: #f2f2f7;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        body {
-            background: var(--ios-bg);
-            color: var(--ios-text);
-            line-height: 1.4;
-        }
-
-        .container {
-            max-width: 400px;
-            margin: 0 auto;
-            padding: 16px;
-        }
-
-        /* iOS Navigation */
-        .nav-header {
-            background: var(--ios-card);
-            backdrop-filter: blur(20px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 0.5px solid var(--ios-border);
-            padding: 12px 16px;
-        }
-
-        .nav-title {
-            font-size: 17px;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        /* Tab Bar */
-        .tab-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--ios-card);
-            border-top: 0.5px solid var(--ios-border);
-            display: flex;
-            padding: 8px 0;
-            backdrop-filter: blur(20px);
-        }
-
-        .tab-item {
-            flex: 1;
-            text-align: center;
-            padding: 8px;
-            font-size: 10px;
-            color: var(--ios-text-secondary);
-            transition: color 0.2s;
-        }
-
-        .tab-item.active {
-            color: var(--ios-accent);
-        }
-
-        .tab-icon {
-            font-size: 22px;
-            margin-bottom: 2px;
-        }
-
-        /* Content Area */
-        .content {
-            margin-bottom: 70px;
-        }
-
-        /* iOS Cards */
-        .card {
-            background: var(--ios-card);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .section-title {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: var(--ios-text);
-        }
-
-        .event-item {
-            padding: 12px 0;
-            border-bottom: 0.5px solid var(--ios-border);
-        }
-
-        .event-item:last-child {
-            border-bottom: none;
-        }
-
-        .event-date {
-            font-size: 13px;
-            color: var(--ios-accent);
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .event-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 2px;
-        }
-
-        .event-location {
-            font-size: 14px;
-            color: var(--ios-text-secondary);
-        }
-
-        /* Prayer Cards */
-        .prayer-item {
-            background: var(--ios-grouped-bg);
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 12px;
-        }
-
-        .prayer-text {
-            font-size: 15px;
-            margin-bottom: 8px;
-            line-height: 1.4;
-        }
-
-        .prayer-meta {
-            font-size: 13px;
-            color: var(--ios-text-secondary);
-            display: flex;
-            justify-content: space-between;
-        }
-
-        /* Buttons */
-        .ios-button {
-            background: var(--ios-accent);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            padding: 12px 20px;
-            font-size: 16px;
-            font-weight: 600;
-            width: 100%;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .ios-button:active {
-            background: var(--ios-accent-light);
-        }
-
-        .ios-button-secondary {
-            background: transparent;
-            color: var(--ios-accent);
-            border: 1px solid var(--ios-accent);
-        }
-
-        /* Daily Word */
-        .daily-word {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 16px;
-        }
-
-        .verse {
-            font-size: 16px;
-            font-style: italic;
-            margin-bottom: 8px;
-            line-height: 1.4;
-        }
-
-        .verse-ref {
-            font-size: 14px;
-            opacity: 0.9;
-            text-align: right;
-        }
-
-        /* Tabs */
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="nav-header">
-        <div class="nav-title">INLIFE Youth</div>
+        <div class="nav-title">INLIFE Church</div>
     </div>
 
     <div class="container">
         <div class="content">
-            <!-- Home Tab -->
+            <!-- Главная -->
             <div id="home-tab" class="tab-content active">
                 <div class="daily-word">
                     <div class="verse">"Не заботьтесь ни о чем, но всегда в молитве и прошении с благодарением открывайте свои желания пред Богом"</div>
@@ -225,114 +22,140 @@
                 </div>
 
                 <h2 class="section-title">Ближайшие события</h2>
-                <div class="card">
-                    <div class="event-item">
-                        <div class="event-date">Пятница, 20:00</div>
-                        <div class="event-title">Молодёжная встреча</div>
-                        <div class="event-location">Основной зал</div>
-                    </div>
-                    <div class="event-item">
-                        <div class="event-date">Воскресенье, 10:00</div>
-                        <div class="event-title">Утреннее служение</div>
-                        <div class="event-location">Главный зал</div>
-                    </div>
-                    <div class="event-item">
-                        <div class="event-date">Среда, 19:00</div>
-                        <div class="event-title">Молитвенное собрание</div>
-                        <div class="event-location">Малая комната</div>
-                    </div>
+                <div id="events-list" class="card">
+                    <!-- События загружаются из JS -->
                 </div>
 
-                <h2 class="section-title">Активность</h2>
-                <div class="card">
-                    <div style="text-align: center; padding: 20px;">
-                        <div style="font-size: 24px; font-weight: 700; color: var(--ios-accent); margin-bottom: 8px;">245</div>
-                        <div style="font-size: 14px; color: var(--ios-text-secondary);">баллов верности</div>
-                    </div>
+                <div class="quick-actions">
+                    <button class="action-button" onclick="switchTab('events')">
+                        <div class="action-icon">📅</div>
+                        <div class="action-text">Все события</div>
+                    </button>
+                    <button class="action-button" onclick="switchTab('homegroups')">
+                        <div class="action-icon">👥</div>
+                        <div class="action-text">Домашки</div>
+                    </button>
+                    <button class="action-button" onclick="switchTab('donate')">
+                        <div class="action-icon">❤️</div>
+                        <div class="action-text">Пожертвовать</div>
+                    </button>
+                    <button class="action-button" onclick="switchTab('about')">
+                        <div class="action-icon">ℹ️</div>
+                        <div class="action-text">О нас</div>
+                    </button>
                 </div>
             </div>
 
-            <!-- Events Tab -->
+            <!-- Все события -->
             <div id="events-tab" class="tab-content">
                 <h2 class="section-title">Календарь событий</h2>
+                <div id="all-events-list" class="card">
+                    <!-- Все события загружаются из JS -->
+                </div>
+                
+                <!-- Админ-кнопка (только для команды) -->
+                <div id="admin-event-section" class="hidden-section">
+                    <button class="ios-button" onclick="openEventForm()">Добавить событие</button>
+                </div>
+            </div>
+
+            <!-- Домашки -->
+            <div id="homegroups-tab" class="tab-content">
+                <h2 class="section-title">Домашние группы</h2>
                 <div class="card">
-                    <div class="event-item">
-                        <div class="event-date">Сегодня · 20:00</div>
-                        <div class="event-title">Молодёжка: Тема "Вера в действии"</div>
-                        <div class="event-location">Не забудь взять друга!</div>
+                    <div class="leader-card">
+                        <div class="leader-avatar">👤</div>
+                        <div class="leader-info">
+                            <div class="leader-name">Владимир</div>
+                            <div class="leader-contact">@NG_VLADIMIR</div>
+                            <div class="leader-desc">Для подробной информации напишите</div>
+                        </div>
                     </div>
-                    <div class="event-item">
-                        <div class="event-date">Завтра · 19:00</div>
-                        <div class="event-title">Домашняя группа у Марка</div>
-                        <div class="event-location">ул. Центральная, 15</div>
-                    </div>
-                    <div class="event-item">
-                        <div class="event-date">Суббота · 11:00</div>
-                        <div class="event-title">Волонтёрство: Помощь детскому центру</div>
-                        <div class="event-location">Сбор у входа</div>
-                    </div>
-                </div>
-                <button class="ios-button" style="margin-top: 16px;">Добавить в календарь</button>
-            </div>
-
-            <!-- Prayers Tab -->
-            <div id="prayers-tab" class="tab-content">
-                <h2 class="section-title">Молитвенные нужды</h2>
-                <div class="prayer-item">
-                    <div class="prayer-text">Прошу молитв за мою семью, переживаем сложный период в отношениях</div>
-                    <div class="prayer-meta">
-                        <span>Анонимно</span>
-                        <span>2 часа назад</span>
+                    <div class="leader-card">
+                        <div class="leader-avatar">👤</div>
+                        <div class="leader-info">
+                            <div class="leader-name">Joyliana</div>
+                            <div class="leader-contact">@Joyliana</div>
+                            <div class="leader-desc">Для подробной информации напишите</div>
+                        </div>
                     </div>
                 </div>
-                <div class="prayer-item">
-                    <div class="prayer-text">Молитесь за моего друга, чтобы он нашёл путь к Богу</div>
-                    <div class="prayer-meta">
-                        <span>Мария</span>
-                        <span>вчера</span>
-                    </div>
-                </div>
-                <button class="ios-button" style="margin-top: 16px;">Помолиться за кого-то</button>
-                <button class="ios-button ios-button-secondary" style="margin-top: 8px;">Попросить молитву</button>
-            </div>
-
-            <!-- Contacts Tab -->
-            <div id="contacts-tab" class="tab-content">
-                <h2 class="section-title">Лидеры и группы</h2>
+                
                 <div class="card">
-                    <div style="padding: 16px 0; border-bottom: 0.5px solid var(--ios-border);">
-                        <div style="font-weight: 600; margin-bottom: 4px;">Пастор Алексей</div>
-                        <div style="font-size: 14px; color: var(--ios-text-secondary);">+7 900 123-45-67</div>
-                    </div>
-                    <div style="padding: 16px 0; border-bottom: 0.5px solid var(--ios-border);">
-                        <div style="font-weight: 600; margin-bottom: 4px;">Лидер молодёжки: Анна</div>
-                        <div style="font-size: 14px; color: var(--ios-text-secondary);">+7 900 234-56-78</div>
-                    </div>
-                    <div style="padding: 16px 0;">
-                        <div style="font-weight: 600; margin-bottom: 4px;">Молитвенная поддержка</div>
-                        <div style="font-size: 14px; color: var(--ios-text-secondary);">prayer@inlife.ru</div>
+                    <h3 style="margin-bottom: 12px;">Ближайшие домашние группы:</h3>
+                    <div class="event-item">
+                        <div class="event-date">6 ноября, четверг · 19:00</div>
+                        <div class="event-title">Домашние группы</div>
+                        <div class="event-location">У лидеров</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Media Tab -->
-            <div id="media-tab" class="tab-content">
-                <h2 class="section-title">INLIFE Media</h2>
+            <!-- Пожертвования -->
+            <div id="donate-tab" class="tab-content">
+                <h2 class="section-title">Поддержать служение</h2>
                 <div class="card">
                     <div style="text-align: center; padding: 20px;">
-                        <div style="font-size: 48px; margin-bottom: 16px;">📱</div>
-                        <div style="font-weight: 600; margin-bottom: 8px;">Присоединяйтесь к нам</div>
-                        <div style="color: var(--ios-text-secondary); margin-bottom: 20px;">Следите за новостями в соцсетях</div>
-                        <button class="ios-button" style="margin-bottom: 8px;">Instagram</button>
-                        <button class="ios-button" style="margin-bottom: 8px;">YouTube</button>
-                        <button class="ios-button">Telegram-канал</button>
+                        <div style="font-size: 48px; margin-bottom: 16px;">❤️</div>
+                        <div style="font-weight: 600; margin-bottom: 8px;">Ваша поддержка важна</div>
+                        <div style="color: var(--ios-text-secondary); margin-bottom: 20px; line-height: 1.4;">
+                            Каждое пожертвование помогает нам развивать молодёжное служение и нести Евангелие
+                        </div>
+                        <button class="ios-button" style="margin-bottom: 12px;">Банковская карта</button>
+                        <button class="ios-button" style="margin-bottom: 12px;">СБП</button>
+                        <button class="ios-button ios-button-secondary">Криптовалюта</button>
                     </div>
+                </div>
+            </div>
+
+            <!-- О нас -->
+            <div id="about-tab" class="tab-content">
+                <h2 class="section-title">О служении INLIFE</h2>
+                <div class="card">
+                    <h3 style="margin-bottom: 12px;">Наша миссия</h3>
+                    <p style="margin-bottom: 16px; line-height: 1.4;">Объединять молодёжь вокруг Иисуса Христа, вдохновлять на духовный рост и служение друг другу.</p>
+                    
+                    <h3 style="margin-bottom: 12px;">Контакты</h3>
+                    <div style="padding: 12px 0; border-bottom: 0.5px solid var(--ios-border);">
+                        <div style="font-weight: 600;">Телефон</div>
+                        <div style="color: var(--ios-text-secondary);">+7 (XXX) XXX-XX-XX</div>
+                    </div>
+                    <div style="padding: 12px 0;">
+                        <div style="font-weight: 600;">Email</div>
+                        <div style="color: var(--ios-text-secondary);">info@inlife.ru</div>
+                    </div>
+                </div>
+
+                <!-- Админ-секция -->
+                <div id="admin-stats-section" class="hidden-section">
+                    <h2 class="section-title">Статистика</h2>
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                            <div>Участников:</div>
+                            <div style="font-weight: 600;" id="users-count">0</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <div>Активных:</div>
+                            <div style="font-weight: 600;" id="active-users">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Админ панель -->
+            <div id="admin-tab" class="tab-content hidden-section">
+                <h2 class="section-title">Команда служения</h2>
+                <div class="card">
+                    <button class="ios-button" style="margin-bottom: 12px;" onclick="openEventForm()">Добавить событие</button>
+                    <button class="ios-button" style="margin-bottom: 12px;" onclick="sendBroadcast()">Сделать рассылку</button>
+                    <button class="ios-button" style="margin-bottom: 12px;" onclick="showUsers()">Участники</button>
+                    <button class="ios-button ios-button-secondary" onclick="showAnalytics()">Аналитика</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- iOS Tab Bar -->
+    <!-- Нижнее меню -->
     <div class="tab-bar">
         <div class="tab-item active" onclick="switchTab('home')">
             <div class="tab-icon">●</div>
@@ -342,51 +165,125 @@
             <div class="tab-icon">◑</div>
             <div>События</div>
         </div>
-        <div class="tab-item" onclick="switchTab('prayers')">
-            <div class="tab-icon">✛</div>
-            <div>Молитвы</div>
-        </div>
-        <div class="tab-item" onclick="switchTab('contacts')">
+        <div class="tab-item" onclick="switchTab('homegroups')">
             <div class="tab-icon">👥</div>
-            <div>Контакты</div>
+            <div>Домашки</div>
         </div>
-        <div class="tab-item" onclick="switchTab('media')">
-            <div class="tab-icon">♫</div>
-            <div>Медиа</div>
+        <div class="tab-item" onclick="switchTab('donate')">
+            <div class="tab-icon">❤️</div>
+            <div>Пожертвовать</div>
+        </div>
+        <div class="tab-item" onclick="switchTab('about')">
+            <div class="tab-icon">ℹ️</div>
+            <div>О нас</div>
         </div>
     </div>
 
+    <!-- Подключаем скрипты -->
+    <script src="admin.js"></script>
     <script>
         // Инициализация Telegram Web App
         let tg = window.Telegram.WebApp;
         tg.expand();
         tg.ready();
 
-        // Tab Switching
+        // Данные событий
+        const eventsData = [
+            {
+                date: "31 октября, пятница · 21:00",
+                title: "Ночная молитва",
+                location: "Основной зал",
+                type: "prayer"
+            },
+            {
+                date: "2 ноября, воскресенье · 11:00",
+                title: "Воскресное Богослужение",
+                location: "Главный зал",
+                type: "service"
+            },
+            {
+                date: "2 ноября, воскресенье · 15:00", 
+                title: "Воскресное Богослужение",
+                location: "Главный зал",
+                type: "service"
+            },
+            {
+                date: "4 ноября, вторник · 19:00",
+                title: "Вечерняя молитва", 
+                location: "Малая комната",
+                type: "prayer"
+            },
+            {
+                date: "6 ноября, четверг · 19:00",
+                title: "Домашние группы",
+                location: "У лидеров", 
+                type: "homegroup"
+            }
+        ];
+
+        // Загрузка событий
+        function loadEvents() {
+            const eventsList = document.getElementById('events-list');
+            const allEventsList = document.getElementById('all-events-list');
+            
+            // Главная - только ближайшие 3 события
+            const upcomingEvents = eventsData.slice(0, 3);
+            eventsList.innerHTML = upcomingEvents.map(event => `
+                <div class="event-item">
+                    <div class="event-date">${event.date}</div>
+                    <div class="event-title">${event.title}</div>
+                    <div class="event-location">${event.location}</div>
+                </div>
+            `).join('');
+
+            // Все события
+            allEventsList.innerHTML = eventsData.map(event => `
+                <div class="event-item">
+                    <div class="event-date">${event.date}</div>
+                    <div class="event-title">${event.title}</div>
+                    <div class="event-location">${event.location}</div>
+                </div>
+            `).join('');
+        }
+
+        // Переключение вкладок
         function switchTab(tabName) {
-            // Hide all tabs
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.classList.remove('active');
             });
-            
-            // Remove active class from all tab items
             document.querySelectorAll('.tab-item').forEach(item => {
                 item.classList.remove('active');
             });
             
-            // Show selected tab
             document.getElementById(tabName + '-tab').classList.add('active');
-            
-            // Activate selected tab item
             event.currentTarget.classList.add('active');
         }
 
-        // Mock data for user info
-        document.addEventListener('DOMContentLoaded', function() {
+        // Проверка прав доступа
+        function checkAdminAccess() {
             const user = tg.initDataUnsafe.user;
-            if (user) {
-                console.log('User:', user.first_name, user.last_name);
+            // Здесь будет проверка - пока заглушка
+            const isAdmin = user && (user.username === 'NG_VLADIMIR' || user.username === 'Joyliana');
+            
+            if (isAdmin) {
+                document.querySelectorAll('.hidden-section').forEach(el => {
+                    el.style.display = 'block';
+                });
+                // Добавляем вкладку админа в меню
+                const tabBar = document.querySelector('.tab-bar');
+                tabBar.innerHTML += `
+                    <div class="tab-item" onclick="switchTab('admin')">
+                        <div class="tab-icon">⚙️</div>
+                        <div>Команда</div>
+                    </div>
+                `;
             }
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEvents();
+            checkAdminAccess();
         });
     </script>
 </body>
