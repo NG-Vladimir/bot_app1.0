@@ -34,6 +34,22 @@
       "title": "Домашние группы",
       "location": "У лидеров",
       "type": "homegroup"
+    },
+    {
+      "id": 6,
+      "date": "7 ноября, пятница · 19:00",
+      "title": "Молодежная планерка",
+      "location": "CHERCH LIFE",
+      "type": "event",
+      "created_at": "2025-10-29T11:27:15.526559"
+    },
+    {
+      "id": 7,
+      "date": "Др Владимир",
+      "title": "ДР",
+      "location": "у меня дома",
+      "type": "event",
+      "created_at": "2025-10-29T11:34:56.147120"
     }
   ],
   "users": []
